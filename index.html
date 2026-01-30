@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solitude by the River | Muvattupuzha</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-orange: #ff9f1c;
+            --text-dark: #1a1a1a;
+            --text-gray: #555;
+            --bg-cream: #f4f5e1; 
+            --bg-footer: #f6f5e2;
+            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --border-color: #000000;
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        /* Reset & base */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-sans); }
+        body { background-color: #fff; line-height: 1.6; color: var(--text-dark); overflow-x: hidden; }
+
+        /* Navbar */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; background: white; position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .logo { display: flex; align-items: center; gap: 10px; font-size: 24px; font-family: var(--font-serif); text-transform: lowercase; }
+        .logo img { height: 40px; width: auto; }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { text-decoration: none; color: var(--text-gray); font-size: 14px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary-orange); }
+        .btn-orange, .book-btn { background: var(--primary-orange); color: white; padding: 10px 24px; border-radius: 25px; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-orange:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        /* Mobile Menu */
+        .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; z-index: 1100; }
+        .hamburger span { display: block; width: 25px; height: 3px; background-color: var(--text-dark); border-radius: 2px; }
+
+        .sidebar {
+            position: fixed; top: 0; right: -260px; width: 260px; height: 100%;
+            background: white; box-shadow: -2px 0 15px rgba(0,0,0,0.1);
+            display: flex; flex-direction: column; padding: 60px 20px; gap: 20px;
+            transition: right 0.3s ease; z-index: 1050;
+        }
+        .sidebar.show { right: 0; }
+        .sidebar a { text-decoration: none; color: var(--text-dark); font-size: 18px; font-weight: 500; }
+        #closeSidebar { font-size: 28px; cursor: pointer; align-self: flex-end; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); display: none; z-index: 1040; }
+
+        /* Hero */
+        .hero { padding: 60px 5% 40px; text-align: center; }
+        .hero-title { font-size: clamp(32px,5vw,56px); max-width: 900px; margin: 0 auto 40px; font-weight: 500; line-height: 1.1; }
+        .hero-title i { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+        .hero-image-wrap img { width: 100%; height: auto; border-radius: 12px; object-fit: cover; max-height: 70vh; }
+
+        /* Content sections */
+        .content-section { padding: 80px 10%; }
+        .bg-cream { background-color: var(--bg-cream); }
+        h2 { font-size: 42px; margin-bottom: 25px; }
+        h2 i { font-family: var(--font-serif); font-style: italic; }
+        p { font-size: 17px; color: var(--text-gray); max-width: 800px; margin-bottom: 20px; }
+
+        /* Amenities grid */
+        .container { padding: 40px 5% 80px; }
+        .amenities-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;
+        }
+        .card {
+            border: 1px solid var(--border-color); border-radius: 12px; padding: 25px 20px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            min-height: 140px; transition: all 0.3s ease; background: #fff;
+        }
+        .card:hover { border-color: var(--primary-orange); background-color: #fffaf5; transform: translateY(-5px); }
+        .icon-box { margin-bottom: 20px; color: var(--primary-orange); }
+        .card p { font-size: 16px; font-weight: 500; margin: 0; color: var(--text-dark); }
+
+        /* Responsive Grids */
+        @media (min-width: 768px) {
+            .amenities-grid { grid-template-columns: repeat(5, 1fr); }
+            .hero-title { font-size: 56px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .book-btn { display: none; }
+            .hamburger { display: flex; }
+            .content-section { padding: 60px 5%; }
+            h2 { font-size: 32px; }
+        }
+
+        /* Contact Section */
+        .contact-section { padding: 80px 5%; text-align: center; background: #fff; }
+        .contact-content h1 { font-size: clamp(32px, 4vw, 42px); margin-bottom: 20px; }
+        .contact-content h1 span { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+        .contact-info-links { margin-top: 30px; font-size: 18px; }
+        .contact-info-links a { color: inherit; text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .contact-info-links a:hover { color: var(--primary-orange); }
+
+        /* Footer */
+        .site-footer { background-color: var(--bg-footer); padding: 80px 5% 30px; }
+        .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; }
+        .footer-heading { font-size: clamp(24px, 4vw, 48px); line-height: 1.1; font-weight: 400; }
+        .footer-divider { border: 0; border-top: 1px solid rgba(0,0,0,0.1); margin-bottom: 40px; }
+        .footer-bottom { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col a { text-decoration: none; color: var(--text-gray); font-size: 15px; }
+        .footer-col a:hover { text-decoration: underline; color: var(--text-dark); }
+        .social-icons svg { width: 24px; height: 24px; margin-right: 15px; }
+
+        /* Scroll reveal */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="logo.png" alt="">
+        <span>solitude</span>
+    </div>
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">Our Story</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="rooms.html">Rooms</a>  
+        <a href="#amenities">Amenities</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <button class="btn-orange" onclick="bookingWhatsApp('Home Page')" style="margin-top: 20px;">Book Your Stay</button>
+    <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+    </div>
+</header>
+
+<div class="sidebar" id="sidebarMenu">
+    <span id="closeSidebar">&times;</span>
+    <a href="index.html">Home</a>
+    <a href="about.html">Our Story</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="#amenities">Amenities</a>
+    <a href="#contact">Contact</a>
+    <a href="rooms.html">Rooms</a>
+    <button class="btn-orange" onclick="bookingWhatsApp('Amenity Footer')"style="margin-top: 20px;">Book Now</button>
+</div>
+<div class="overlay" id="overlay"></div>
+
+<section class="hero">
+    <h1 class="hero-title">The Art of <i>solitude</i>: Your <i>Perfect</i> Riverside Escape</h1>
+    <div class="hero-image-wrap">
+        <img src="img/heropage .jpeg" alt="Solitude Riverside View">
+    </div>
+</section>
+
+<section id="story" class="content-section reveal">
+    <h2>How It All <i>Started</i></h2>
+    <p>What began as a deep love for the wild and a dream of living among tigers evolved into <b>Solitude</b>. We’ve traded the prowl of the jungle for the peace of the river, creating a handmade sanctuary in Muvattupuzha where art and nature live in harmony. It’s our little piece of the wilderness, built for those who seek quiet inspiration.</p>
+</section>
+
+<section class="content-section bg-cream reveal">
+    <h2>What this <i>place</i> offers</h2>
+    <p><b>Artistic Soul:</b> A unique home filled with original paintings and sculptures, nestled within a lush nutmeg grove along the serene riverbank. Whether you are a creator or a seeker of peace, inspiration is in every corner.</p>
+</section>
+
+<main id="amenities" class="container reveal">
+    <div class="amenities-grid">
+        <div class="card">
+            <div class="icon-box"><i data-lucide="waves"></i></div>
+            <p>River View Pool</p>
+        </div>
+        <div class="card">
+            <div class="icon-box"><i data-lucide="palmtree"></i></div>
+            <p>Nutmeg Grove</p>
+        </div>
+        <div class="card">
+            <div class="icon-box"><i data-lucide="clapperboard"></i></div>
+            <p>Amphitheatre</p>
+        </div>
+        <div class="card">
+            <div class="icon-box"><i data-lucide="wind"></i></div>
+            <p>Air Conditioning</p>
+        </div>
+        <div class="card">
+            <div class="icon-box"><i data-lucide="wifi"></i></div>
+            <p>Free WiFi</p>
+        </div>
+        <div class="card">
+            <div class="icon-box"><i data-lucide="flame"></i></div>
+            <p>BBQ Station</p>
+        </div>
+        <div class="card">
+            <div class="icon-box"><i data-lucide="dog"></i></div>
+            <p>Pet Friendly</p>
+        </div>
+        <div class="card">
+            <div class="icon-box"><i data-lucide="utensils"></i></div>
+            <p>Full Kitchen</p>
+        </div>
+        <div class="card">
+            <div class="icon-box"><i data-lucide="parking-circle"></i></div>
+            <p>Free Parking</p>
+        </div>
+        <div class="card">
+            <div class="icon-box"><i data-lucide="shield-check"></i></div>
+            <p>24/7 Security</p>
+        </div>
+    </div>
+</main>
+
+<section id="contact" class="contact-section reveal">
+    <div class="contact-content">
+        <h1>Have Questions? <span>Reach Out to Us</span></h1>
+        <p>Planning a getaway, a creative project, or a private event? We are here to help you craft the perfect experience at Solitude by the River.</p>
+        <div class="contact-info-links">
+            <p><strong>Phone:</strong> <a href="tel:+919895008924">+91 9895008924</a></p>
+            <p><strong>Location:</strong> <a href="#">Muvattupuzha, Kerala, India</a></p>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="footer-top">
+        <h2 class="footer-heading">Stay connected for the <br><span class="italic-text">latest updates!</span></h2>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+        <div class="footer-col">
+            <p><strong>Solitude by the River</strong></p>
+            <p>Muvattupuzha, Kerala</p>
+            <p>India 686661</p>
+        </div>
+        <div class="footer-col">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#story">Our Story</a></li>
+                <li><a href="#amenities">Amenities</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+        </div>
+        <div class="footer-col" style="text-align: right;">
+            <div class="social-icons">
+                <a href="https://www.instagram.com/solitude_villa/?hl=en"><i data-lucide="instagram"></i></a>
+              
+            </div>
+            <p class="copyright" style="margin-top: 20px;">&copy; <span id="year"></span> Solitude by the River</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Initialize Icons
+    lucide.createIcons();
+
+    // Scroll Reveal Logic
+    function reveal() {
+        const reveals = document.querySelectorAll(".reveal");
+        reveals.forEach(el => {
+            const windowHeight = window.innerHeight;
+            const elementTop = el.getBoundingClientRect().top;
+            const revealPoint = 100;
+            if (elementTop < windowHeight - revealPoint) {
+                el.classList.add("active");
+            }
+        });
+    }
+    window.addEventListener("scroll", reveal);
+    window.addEventListener("load", reveal);
+
+    // Sidebar Logic
+    const hamburger = document.getElementById('hamburger');
+    const sidebarMenu = document.getElementById('sidebarMenu');
+    const closeSidebar = document.getElementById('closeSidebar');
+    const overlay = document.getElementById('overlay');
+
+    const toggleMenu = (show) => {
+        sidebarMenu.classList.toggle('show', show);
+        overlay.style.display = show ? 'block' : 'none';
+    };
+
+    hamburger.addEventListener('click', () => toggleMenu(true));
+    closeSidebar.addEventListener('click', () => toggleMenu(false));
+    overlay.addEventListener('click', () => toggleMenu(false));
+    
+    // Close sidebar on link click
+    document.querySelectorAll('.sidebar a').forEach(link => {
+        link.addEventListener('click', () => toggleMenu(false));
+    });
+
+    // Set Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Scroll to section if query parameter exists
+window.addEventListener('load', () => {
+    const params = new URLSearchParams(window.location.search);
+    const scrollToId = params.get('scrollTo');
+    if (scrollToId) {
+        const section = document.getElementById(scrollToId);
+        if (section) {
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+});
+  lucide.createIcons();
+
+        function bookingWhatsApp(source) {
+            const phone = "+919895008924"; 
+            const message = `Hi ! I was looking at the ${source} section of your Rooms page. I'd like to book a stay at Solitude by the River. Could you share availability?`;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+</script>
+
+</body>
+</html>
